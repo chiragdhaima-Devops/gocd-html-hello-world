@@ -1,0 +1,30 @@
+format_version: 10
+pipelines:
+  html-hello-world:
+    group: test-pipelines
+    materials:
+      html-repo:
+        git: https://github.com/chiragdhaima-Devops/gocd-html-hello-world.git
+        branch: main
+        shallow_clone: true
+    stages:
+      - build-and-verify:
+          clean_workspace: true
+          jobs:
+            check-html:
+              tasks:
+                - exec:
+                    command: test
+                    arguments:
+                      - -f
+                      - index.html
+                - exec:
+                    command: grep
+                    arguments:
+                      - -q
+                      - "Hello World"
+                      - index.html
+              artifacts:
+                - build:
+                    source: index.html
+                    destination: site/
